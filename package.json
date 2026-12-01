@@ -1,0 +1,72 @@
+{
+  "name": "neuroterms-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A modern offline desktop field guide to 200 neuroscience terms across four subjects.",
+  "author": "SudoCold",
+  "type": "module",
+  "main": "electron-dist/main.cjs",
+  "scripts": {
+    "setup": "node scripts/setup.mts",
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.electron.json",
+    "start": "electron .",
+    "desktop": "npm run build && electron .",
+    "test": "node --test tests/*.test.mts",
+    "test:desktop": "node scripts/smoke-test.mts",
+    "test:portable": "node scripts/smoke-portable.mts",
+    "package": "npm run build && node scripts/package.mts",
+    "icon": "node scripts/create-icon.mts"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "lucide-react": "0.468.0",
+    "playwright-core": "1.65.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  },
+  "build": {
+    "appId": "com.sudocold.neuroterms",
+    "productName": "NeuroTerms",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron-dist/**/*",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "NeuroTerms-${version}-Windows.exe",
+      "useZip": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SudoCold/neuroterms.git"
+  }
+}
