@@ -54,4 +54,3 @@ fs.writeFileSync('assets/icon.png',png);
 const icoHeader=Buffer.alloc(22);icoHeader.writeUInt16LE(1,2);icoHeader.writeUInt16LE(1,4);icoHeader.writeUInt16LE(1,10);icoHeader.writeUInt16LE(32,12);icoHeader.writeUInt32LE(png.length,14);icoHeader.writeUInt32LE(22,18);
 fs.writeFileSync('assets/icon.ico',Buffer.concat([icoHeader,png]));
 console.log('Created assets/icon.png and assets/icon.ico');
-
